@@ -2,7 +2,7 @@
 
 A small Windows tray app that switches your resolution on a hotkey. Built mainly for stretched res in Valorant, but it'll work for anything that doesn't have its own in-game toggle.
 
-![platform](https://img.shields.io/badge/platform-Windows%2011-blue) ![license](https://img.shields.io/badge/license-MIT-green)
+![platform](https://img.shields.io/badge/platform-Windows%2011-blue)
 
 ## Why
 
@@ -26,43 +26,8 @@ Grab the latest `ResSwap-Setup.exe` from the [Releases](../../releases) page, ru
 
 **Heads up:** the exe is unsigned (code signing costs money and this is a free side project), so Windows SmartScreen or Defender might throw a warning on first run. Click "More info" → "Run anyway." If Smart App Control is turned on in Windows Security, it may block unsigned apps outright rather than just warn — you'd need to turn that off in Settings → Privacy & Security → Windows Security → App & browser control.
 
-## Building it yourself
-
-No Visual Studio needed, just VS Code and the stuff Windows already ships with.
-
-```powershell
-git clone https://github.com/<your-username>/ResSwap.git
-cd ResSwap
-winget install NSIS.NSIS   # one-time, needed to build the installer
-```
-
-Open the folder in VS Code and press `Ctrl+Shift+B`, or run it manually:
-
-```powershell
-powershell -ExecutionPolicy Bypass -File .\build.ps1
-```
-
-This compiles `ResSwap.exe` with the C# compiler built into Windows and packages `ResSwap-Setup.exe` with NSIS. Both land in `dist\`.
-
-## Project layout
-
-```
-ResSwap/
-├─ Program.cs        the whole UI, drawn directly with GDI+
-├─ Display.cs         the actual resolution-switching logic
-├─ Monitors.cs         monitor enable/disable via Windows device APIs
-├─ AssemblyInfo.cs     version/publisher info embedded in the exe
-├─ resswap.ico
-├─ installer.nsi       NSIS installer script
-└─ build.ps1           one command to compile + package everything
-```
-
 ## Known limitations
 
 - Only switches the primary display.
 - A truly custom resolution has to already exist in your GPU driver's mode list — ResSwap can apply it, not invent it.
 - Unsigned, so first-run security warnings are expected until it builds up some reputation (or someone pays for a certificate).
-
-## License
-
-MIT. Do whatever you want with it.
